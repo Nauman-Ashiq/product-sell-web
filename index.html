@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyStore — Shop Everything</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <p>🎉 Free shipping on orders over $50 &nbsp;|&nbsp; Use code <strong>MYSTORE10</strong> for 10% off</p>
+        <button class="ann-close" id="annClose">✕</button>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="logo">My<span>Store</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn" id="searchToggle"><i class="fas fa-search"></i></button>
+                <button class="icon-btn" id="wishlistBtn"><i class="fas fa-heart"></i><span class="badge" id="wishBadge">0</span></button>
+                <button class="icon-btn cart-btn" id="cartToggle"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartBadge">0</span></button>
+                <button class="icon-btn hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <!-- SEARCH BAR -->
+        <div class="search-bar" id="searchBar">
+            <div class="container">
+                <input type="text" id="searchInput" placeholder="Search for products..." />
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button id="cartClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty"><i class="fas fa-shopping-bag"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display:none">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn btn-primary btn-full">Proceed to Checkout</button>
+            <button class="btn btn-outline btn-full" id="clearCart">Clear Cart</button>
+        </div>
+    </aside>
+
+    <section class="hero" id="home">
+        <div class="container hero-content">
+
+            <!-- LEFT CONTENT -->
+            <div class="hero-left">
+                <span class="hero-tag">New Arrival 2024</span>
+
+                <h1>
+                    Shop Everything <br>
+                    <span>You Love</span>
+                </h1>
+
+                <p>
+                    Discover thousands of products across all categories. Quality guaranteed, prices you'll love.
+                </p>
+
+                <div class="hero-btns">
+                    <a href="#products" class="btn btn-primary">Shop Now</a>
+                    <a href="#categories" class="btn btn-outline">Browse Categories</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="hstat"><strong>10K+</strong><span>Products</span></div>
+                    <div class="hstat"><strong>50K+</strong><span>Customers</span></div>
+                    <div class="hstat"><strong>4.9★</strong><span>Rating</span></div>
+                </div>
+            </div>
+
+            <!-- RIGHT CONTENT -->
+            <div class="hero-right">
+                <div class="hero-img-box">
+                    <i class="fas fa-store"></i>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TRUST BADGES -->
+    <section class="trust-bar">
+        <div class="container trust-grid">
+            <div class="trust-item"><i class="fas fa-shipping-fast"></i>
+                <div><strong>Free Shipping</strong><span>On orders over $50</span></div>
+            </div>
+            <div class="trust-item"><i class="fas fa-undo-alt"></i>
+                <div><strong>Easy Returns</strong><span>30-day return policy</span></div>
+            </div>
+            <div class="trust-item"><i class="fas fa-shield-alt"></i>
+                <div><strong>Secure Payment</strong><span>100% protected</span></div>
+            </div>
+            <div class="trust-item"><i class="fas fa-headset"></i>
+                <div><strong>24/7 Support</strong><span>Always here to help</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories section" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Browse By</span>
+                <h2>Shop Categories</h2>
+                <p>Find exactly what you're looking for across our wide range of categories.</p>
+            </div>
+            <div class="categories-grid">
+                <div class="cat-card" data-cat="electronics">
+                    <div class="cat-icon" style="background:#e3f2fd"><i class="fas fa-laptop" style="color:#1565c0"></i></div>
+                    <h4>Electronics</h4>
+                    <span>120+ Items</span>
+                </div>
+                <div class="cat-card" data-cat="fashion">
+                    <div class="cat-icon" style="background:#fce4ec"><i class="fas fa-tshirt" style="color:#c62828"></i></div>
+                    <h4>Fashion</h4>
+                    <span>340+ Items</span>
+                </div>
+                <div class="cat-card" data-cat="home">
+                    <div class="cat-icon" style="background:#e8f5e9"><i class="fas fa-couch" style="color:#2e7d32"></i></div>
+                    <h4>Home & Living</h4>
+                    <span>210+ Items</span>
+                </div>
+                <div class="cat-card" data-cat="sports">
+                    <div class="cat-icon" style="background:#fff3e0"><i class="fas fa-dumbbell" style="color:#e65100"></i></div>
+                    <h4>Sports</h4>
+                    <span>95+ Items</span>
+                </div>
+                <div class="cat-card" data-cat="beauty">
+                    <div class="cat-icon" style="background:#f3e5f5"><i class="fas fa-spa" style="color:#6a1b9a"></i></div>
+                    <h4>Beauty</h4>
+                    <span>180+ Items</span>
+                </div>
+                <div class="cat-card" data-cat="books">
+                    <div class="cat-icon" style="background:#e0f7fa"><i class="fas fa-book" style="color:#00695c"></i></div>
+                    <h4>Books</h4>
+                    <span>500+ Items</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products section" id="products">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Collection</span>
+                <h2>Featured Products</h2>
+                <p>Hand-picked products just for you. New items added weekly.</p>
+            </div>
+
+            <!-- FILTER TABS -->
+            <div class="filter-tabs" id="filterTabs">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="electronics">Electronics</button>
+                <button class="filter-btn" data-filter="fashion">Fashion</button>
+                <button class="filter-btn" data-filter="home">Home</button>
+                <button class="filter-btn" data-filter="sports">Sports</button>
+                <button class="filter-btn" data-filter="beauty">Beauty</button>
+            </div>
+
+            <!-- PRODUCT GRID -->
+            <div class="products-grid" id="productsGrid"></div>
+
+            <div class="load-more-wrap">
+                <button class="btn btn-outline" id="loadMore">Load More Products</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMO BANNER -->
+    <section class="promo-banner">
+        <div class="container promo-inner">
+            <div class="promo-text">
+                <span>Limited Time Offer</span>
+                <h2>Get 20% Off Your First Order</h2>
+                <p>Sign up to our newsletter and get an exclusive discount code instantly.</p>
+                <div class="promo-form">
+                    <input type="email" placeholder="Enter your email..." id="promoEmail" />
+                    <button class="btn btn-primary" id="promoBtn">Subscribe</button>
+                </div>
+                <p class="promo-note" id="promoMsg"></p>
+            </div>
+            <div class="promo-visual">
+                <div class="promo-badge">20%<br><small>OFF</small></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials section" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">What They Say</span>
+                <h2>Customer Reviews</h2>
+                <p>Thousands of happy customers can't be wrong.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testi-card">
+                    <div class="testi-stars">★★★★★</div>
+                    <p>"Absolutely love shopping at MyStore! The quality is top-notch and delivery was super fast. Will definitely be coming back!"</p>
+                    <div class="testi-author">
+                        <div class="avatar">SM</div>
+                        <div><strong>Sarah M.</strong><span>Verified Buyer</span></div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-stars">★★★★★</div>
+                    <p>"Best online store I've ever used. Huge selection, great prices, and their customer support is incredibly responsive."</p>
+                    <div class="testi-author">
+                        <div class="avatar" style="background:#e3f2fd;color:#1565c0">JK</div>
+                        <div><strong>James K.</strong><span>Verified Buyer</span></div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-stars">★★★★★</div>
+                    <p>"I ordered electronics and clothing in the same order — everything arrived perfectly packed and exactly as described. Impressed!"</p>
+                    <div class="testi-author">
+                        <div class="avatar" style="background:#e8f5e9;color:#2e7d32">AL</div>
+                        <div><strong>Aisha L.</strong><span>Verified Buyer</span></div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-stars">★★★★☆</div>
+                    <p>"Great variety and the return process was seamless. I returned a jacket that didn't fit and got a refund within 3 days."</p>
+                    <div class="testi-author">
+                        <div class="avatar" style="background:#fff3e0;color:#e65100">RP</div>
+                        <div><strong>Ravi P.</strong><span>Verified Buyer</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact section" id="contact">
+        <div class="container contact-inner">
+            <div class="contact-info">
+                <span class="section-tag">Get In Touch</span>
+                <h2>We're Here<br>to Help</h2>
+                <p>Have a question? Reach out to us and we'll get back to you within 24 hours.</p>
+                <ul class="contact-list">
+                    <li><i class="fas fa-envelope"></i> support@mystore.com</li>
+                    <li><i class="fas fa-phone"></i> +1 (800) 123-4567</li>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Shop Street, NY 10001</li>
+                    <li><i class="fas fa-clock"></i> Mon–Fri, 9am – 6pm EST</li>
+                </ul>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe" id="cName" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="john@email.com" id="cEmail" required/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" placeholder="Order issue, refund, etc." id="cSubject" />
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea rows="5" placeholder="Write your message here..." id="cMessage" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                <p class="form-msg" id="formMsg"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">My<span>Store</span></a>
+                <p>Your one-stop destination for everything you need. Quality products, unbeatable prices.</p>
+                <div class="socials">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">Track My Order</a></li>
+                    <li><a href="#">Returns & Refunds</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Policies</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>© 2024 MyStore. All rights reserved.</p>
+                <div class="payment-icons">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-apple-pay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
